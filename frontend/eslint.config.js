@@ -94,6 +94,7 @@ export default defineConfig([
         { type: 'app', pattern: 'app' },
         { type: 'pages', pattern: 'pages/*', capture: ['page'] },
         { type: 'features', pattern: 'features/*', capture: ['feature'] },
+        { type: 'shared', pattern: 'shared' },
       ],
       'boundaries/ignore': ['**/*.css'],
     },
@@ -128,6 +129,26 @@ export default defineConfig([
               from: { element: { type: 'features' } },
               allow: { to: { module: { origin: 'external', source: '@onix/ui-kit' } } },
               message: 'features are isolated: they may only depend on @onix/ui-kit',
+            },
+            {
+              from: { element: { type: 'features' } },
+              allow: { to: { element: { type: 'shared' } } },
+              message: 'features may depend on shared and @onix/ui-kit',
+            },
+            {
+              from: { element: { type: 'pages' } },
+              allow: { to: { element: { type: 'shared' } } },
+              message: 'pages may depend on features, shared and @onix/ui-kit',
+            },
+            {
+              from: { element: { type: 'app' } },
+              allow: { to: { element: { type: 'shared' } } },
+              message: 'app may depend on pages, shared and @onix/ui-kit',
+            },
+            {
+              from: { element: { type: 'shared' } },
+              allow: { to: { module: { origin: 'external', source: '@onix/ui-kit' } } },
+              message: 'shared may only depend on @onix/ui-kit',
             },
             {
               allow: { to: { module: { origin: ['external', 'core'] } } },

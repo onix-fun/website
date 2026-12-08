@@ -1,7 +1,6 @@
-import { FooterStyles } from './Footer.styles'
-import { ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router'
-import { Container, Logo, Separator, SITE_CONTACT_URL } from '@onix/ui-kit'
+import { Footer as UiFooter, SITE_CONTACT_URL } from '@onix/ui-kit'
+import { BrandLogo } from '@/shared/brand/BrandLogo'
 
 const links = [
   { to: '/about', label: 'О нас' },
@@ -18,39 +17,20 @@ const legalLinks = [
 
 export function Footer() {
   return (
-    <FooterStyles data-part="footer">
-      <Container as="div" data-part="container" innerDataPart="inner">
-        <Separator data-part="separator" />
-        <div data-part="top">
-          <div data-part="brand">
-            <Logo data-part="logo" sizes={{ height: 'var(--footer-logo-height)' }} />
-            <p>Open-source системы<br />и прототипы</p>
-          </div>
-          <nav aria-label="Навигация в подвале">
-            <ul data-part="links">
-              {links.map((link) => (
-                <li key={link.to}><Link to={link.to}>{link.label}</Link></li>
-              ))}
-            </ul>
-          </nav>
-          <a data-part="contact" href={SITE_CONTACT_URL} target="_blank" rel="noreferrer noopener">
-            <span>Написать в Telegram</span>
-            <ArrowUpRight aria-hidden="true" />
-          </a>
-        </div>
-        <Separator data-part="separator" />
-        <div data-part="bottom">
-          <p>ONIX · Цифровые продукты и светильники</p>
-          <nav data-part="legal" aria-label="Правовая информация">
-            <ul data-part="legalLinks">
-              {legalLinks.map((link) => (
-                <li key={link.to}><Link to={link.to}>{link.label}</Link></li>
-              ))}
-            </ul>
-          </nav>
-          <a href={SITE_CONTACT_URL} target="_blank" rel="noreferrer noopener">@doc_up</a>
-        </div>
-      </Container>
-    </FooterStyles>
+    <UiFooter
+      brand={<BrandLogo data-part="logo" height="var(--footer-logo-height)" />}
+      description={<>Open-source системы<br />и прототипы</>}
+      menuSections={[
+        {
+          ariaLabel: 'Навигация в подвале',
+          links: links.map((l) => ({ label: l.label, href: l.to })),
+        },
+      ]}
+      infoLinks={legalLinks.map((l) => ({ label: l.label, href: l.to }))}
+      action={{ label: 'Написать в Telegram', href: SITE_CONTACT_URL }}
+      copyright="ONIX · Цифровые продукты и светильники"
+      secondary={<a href={SITE_CONTACT_URL} target="_blank" rel="noreferrer noopener" style={{ color: 'var(--onix-hero-text-primary)', textDecoration: 'none' }}>@doc_up</a>}
+      renderLink={(link) => <Link to={link.href} style={{ color: 'var(--onix-hero-text-primary)', textDecoration: 'none' }}>{link.label}</Link>}
+    />
   )
 }
